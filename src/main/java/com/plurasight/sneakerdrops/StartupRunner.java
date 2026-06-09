@@ -8,6 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.stereotype.Component;
 
+import java.util.Scanner;
+
 @Component
 public class StartupRunner implements CommandLineRunner {
 
@@ -23,11 +25,30 @@ public class StartupRunner implements CommandLineRunner {
     @Override
     public void run(String... args) throws Exception {
         seedData();
-        for(Brand b : brandRepository.findAll()){
-            System.out.println(b.getId() + " - " + b.getName());
+        Scanner scanner = new Scanner(System.in);
+
+        boolean running = true;
+        while (running){
+            System.out.println("\n ===== Sneaker =====");
+            System.out.println("1) List all sneakers");
+            System.out.println("0) Quit");
+            System.out.print("Choose: ");
+
+            switch (scanner.nextInt()){
+                case 1 -> listSneaker();
+                case 0 -> running = false;
+                default -> System.out.println("Unknown option.");
+            }
         }
 
 
+    }
+
+    private void listSneaker(){
+        System.out.println("You have " + sneakerRepository.count() + " sneakers:");
+        for (Sneaker s : sneakerRepository.findAll()){
+            System.out.println(s.getId() + " - " + s.getModel() + " (" + s.getPrice() + ")");
+        }
     }
 
     private void seedData(){
